@@ -1,1 +1,8 @@
 [[Home]]
+    [[要件定義書]]
+    [[ph-0-1]]
+        [[ph-0-1-000-detailed-function-requirements-ja]]
+    [[EngPages]]
+        [[Requirments]]
+        [[ph-0-1]]
+            [[ph-0-1-000-detailed-function-requirements-eng]]
