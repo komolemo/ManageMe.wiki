@@ -50,7 +50,7 @@ Users can create, edit, and delete tasks within a project.
 3. Start Date
 4. Due Date
 5. Priority
-6. Status
+6. Progress Status
 7. Bucket
 8. Parent Issue
 9. Child Issues

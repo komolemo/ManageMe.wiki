@@ -50,7 +50,7 @@ ph-0-1-000-detailed-function-requirements-ja
 3. 開始日
 4. 期限日
 5. 重要度
-6. 状態
+6. 進捗状態
 7. バケット
 8. 親課題
 9. 子課題
