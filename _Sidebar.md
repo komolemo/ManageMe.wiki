@@ -8,7 +8,7 @@
         * [[ph-1-0-004-construct-environment-ja]]
         * [[ph-1-0-005-front-end-design-html-ja]]
         * [[ph-1-0-008-app-header-functional-design-ja]]
-        * [[サイドバー共通]]
+        * [[サイドバー_共通]]
     * [[EngPages]]
         * [[Requirments]]
         * [[ph-1-0]]
