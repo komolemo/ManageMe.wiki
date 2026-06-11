@@ -229,3 +229,47 @@ erDiagram
 - `COMPONENTS.source_wiki_id` は、Component が作成された元 Wiki を指します。
 - Component がどの Wiki に挿入されているかは `WIKI_COMPONENT_BIND` で表します。
 - 古い設計資料には `CATEGORIES` と `CSV_EXPORTS` が登場しますが、現行スキーマにはまだ含まれていません。
+
+## 簡易 E-R 図
+
+この簡易図は、テーブル名とリレーションのみを表します。
+
+```mermaid
+erDiagram
+    TAG_COLORS ||--o{ PROJECTS : color
+    TAG_COLORS ||--o{ TAGS : color
+    MASTER_TASK_PRIORITY ||--o{ TASKS : priority
+
+    PROJECTS ||--o{ BUCKETS : owns
+    PROJECTS ||--o{ MILESTONES : owns
+    PROJECTS ||--o{ TASKS : owns
+    PROJECTS ||--o{ PROJECT_VIEW_SETTINGS : settings
+    PROJECTS ||--o{ TASK_BOARD_ORDER : board_order
+
+    BUCKETS ||--o{ TASKS : groups
+    MILESTONES ||--o{ TASKS : targets
+
+    WORKPLACE ||--o{ WIKI : owns
+    WIKI ||--o{ COMPONENTS : source_of
+
+    TASKS ||--o{ TASK_BOARD_ORDER : ordered_as
+    TASKS ||--o{ TASK_TAG_BIND : has
+    TAGS ||--o{ TASK_TAG_BIND : labels
+    TASKS ||--o{ TASK_REFERENCE_BIND : has
+    URL_REFERENCES ||--o{ TASK_REFERENCE_BIND : linked_by
+    TASKS ||--o| TASK_WIKI_BIND : documented_by
+    WIKI ||--o| TASK_WIKI_BIND : documents
+
+    TASKS ||--o{ TASK_RELATIVE_BIND : parent
+    TASKS ||--o| TASK_RELATIVE_BIND : child
+
+    WIKI ||--o{ WIKI_TAG_BIND : has
+    TAGS ||--o{ WIKI_TAG_BIND : labels
+    WIKI ||--o{ WIKI_RELATIVE_BIND : parent
+    WIKI ||--o| WIKI_RELATIVE_BIND : child
+    WIKI ||--o{ WIKI_COMPONENT_BIND : embeds
+    COMPONENTS ||--o{ WIKI_COMPONENT_BIND : used_by
+
+    TASKS ||--o{ LOG_SEARCH_TASK : appears_in
+    WIKI ||--o{ LOG_SEARCH_WIKI : appears_in
+```

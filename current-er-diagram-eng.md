@@ -229,3 +229,47 @@ erDiagram
 - `COMPONENTS.source_wiki_id` points to the Wiki page that the component was created from.
 - Component usage locations are represented by `WIKI_COMPONENT_BIND`.
 - The current schema does not yet include `CATEGORIES` or `CSV_EXPORTS`, although older design documents mention them.
+
+## Simplified E-R Diagram
+
+This simplified diagram shows only table names and relationships.
+
+```mermaid
+erDiagram
+    TAG_COLORS ||--o{ PROJECTS : colors
+    TAG_COLORS ||--o{ TAGS : colors
+    MASTER_TASK_PRIORITY ||--o{ TASKS : prioritizes
+
+    PROJECTS ||--o{ BUCKETS : owns
+    PROJECTS ||--o{ MILESTONES : owns
+    PROJECTS ||--o{ TASKS : owns
+    PROJECTS ||--o{ PROJECT_VIEW_SETTINGS : configures
+    PROJECTS ||--o{ TASK_BOARD_ORDER : orders
+
+    BUCKETS ||--o{ TASKS : groups
+    MILESTONES ||--o{ TASKS : targets
+
+    WORKPLACE ||--o{ WIKI : owns
+    WIKI ||--o{ COMPONENTS : source_of
+
+    TASKS ||--o{ TASK_BOARD_ORDER : ordered_as
+    TASKS ||--o{ TASK_TAG_BIND : has
+    TAGS ||--o{ TASK_TAG_BIND : labels
+    TASKS ||--o{ TASK_REFERENCE_BIND : has
+    URL_REFERENCES ||--o{ TASK_REFERENCE_BIND : linked_by
+    TASKS ||--o| TASK_WIKI_BIND : documented_by
+    WIKI ||--o| TASK_WIKI_BIND : documents
+
+    TASKS ||--o{ TASK_RELATIVE_BIND : parent
+    TASKS ||--o| TASK_RELATIVE_BIND : child
+
+    WIKI ||--o{ WIKI_TAG_BIND : has
+    TAGS ||--o{ WIKI_TAG_BIND : labels
+    WIKI ||--o{ WIKI_RELATIVE_BIND : parent
+    WIKI ||--o| WIKI_RELATIVE_BIND : child
+    WIKI ||--o{ WIKI_COMPONENT_BIND : embeds
+    COMPONENTS ||--o{ WIKI_COMPONENT_BIND : used_by
+
+    TASKS ||--o{ LOG_SEARCH_TASK : appears_in
+    WIKI ||--o{ LOG_SEARCH_WIKI : appears_in
+```
