@@ -9,6 +9,7 @@
         * [[ph-1-0-005-front-end-design-html-ja]]
         * [[ph-1-0-008-app-header-functional-design-ja]]
         * [[サイドバー_共通]]
+        * [[current-er-diagram-ja]]
     * [[EngPages]]
         * [[Requirments]]
         * [[ph-1-0]]
@@ -17,3 +18,4 @@
             * [[ph-1-0-004-construct-environment-eng]]
             * [[ph-1-0-005-front-end-design-html-eng]]
             * [[ph-1-0-008-app-header-functional-design-eng]]
+            * [[current-er-diagram-eng]]
