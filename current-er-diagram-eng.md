@@ -8,7 +8,6 @@ erDiagram
         TEXT workplace_id PK
         TEXT workplace_key UK
         TEXT name
-        INTEGER color_id FK
         TEXT icon_id
         INTEGER is_favorite
         TEXT created_at
