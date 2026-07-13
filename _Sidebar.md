@@ -10,6 +10,7 @@
         * [[ph-1-0-008-app-header-functional-design-ja]]
         * [[サイドバー_共通]]
         * [[current-er-diagram-ja]]
+        * [[tab-component-lifecycle-and-persistence-ja]]
     * [[EngPages]]
         * [[Requirments]]
         * [[ph-1-0]]
