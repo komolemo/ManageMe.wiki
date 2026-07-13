@@ -7,8 +7,8 @@ Screen List.md
     * Search button
     * Go to Project List Page
     * Project List
-    * Go to Project (Wiki) List Page
-    * Project (Wiki) List
+    * Go to Project (Document) List Page
+    * Project (Document) List
 
 # Settings
     * Toggle Button: Dark / Light Mode
@@ -38,13 +38,13 @@ Screen List.md
         * Create tag
         * Delete tag
 
-# wiki
-1. Project (wiki) List Page
-    * Link: Navigate to the corresponding project (wiki) page
-2. Project (wiki) Page
-    * Link: Navigate to the corresponding task wiki page
+# document
+1. Project (document) List Page
+    * Link: Navigate to the corresponding project (document) page
+2. Project (document) Page
+    * Link: Navigate to the corresponding task document page
 3. Task Page
     * Text Input: Markdown
 4. Sidebar 2
-    * Display all tasks within the same project (wiki)
-    * Link: Navigate to the corresponding task wiki page
+    * Display all tasks within the same project (document)
+    * Link: Navigate to the corresponding task document page

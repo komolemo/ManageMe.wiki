@@ -9,9 +9,9 @@ The purpose of this document is to clarify the expected behavior of each functio
 # ■ Common Requirements
 * The application is provided as a desktop application using `Tauri`.
 * All documents and persisted text data are encoded in `UTF-8`.
-* Each project acts as a workspace that contains tasks, Wiki pages, task attributes, and exportable project data.
-* A task and its Wiki page have a one-to-one relationship.
-* Task-related operations performed from the project management screen and from Wiki page child-task areas must stay synchronized.
+* Each project acts as a workspace that contains tasks, Document pages, task attributes, and exportable project data.
+* A task and its Document page have a one-to-one relationship.
+* Task-related operations performed from the project management screen and from Document page child-task areas must stay synchronized.
 * Dates are handled as calendar dates. Time-of-day handling is out of scope unless specified later.
 * Deleting data that may affect related records must require user confirmation.
 
@@ -26,7 +26,7 @@ Users can create projects that serve as independent workspaces.
 3. Project Icon: optional
 
 ### Behavior
-* When a project is created, the application creates a workspace for tasks, Wiki pages, buckets, milestones, categories, tags, and references.
+* When a project is created, the application creates a workspace for tasks, Document pages, buckets, milestones, categories, tags, and references.
 * The project appears in Sidebar 1 immediately after creation.
 * The project name is used as the primary display label throughout the application.
 * Project color and icon are used as visual identifiers in project lists and project-related screens.
@@ -57,7 +57,7 @@ Users can create, edit, and delete tasks within a project.
 10. Milestone
 11. Category
 12. Tags
-13. Wiki Page
+13. Document Page
 14. References
 
 ### Behavior
@@ -65,7 +65,7 @@ Users can create, edit, and delete tasks within a project.
 * A task can be displayed in both Kanban view and grid view.
 * Updating a task from any supported screen updates the same underlying task data.
 * Deleting a task removes it from Kanban view, grid view, related child-task lists, and search results.
-* If a task has an associated Wiki page, the deletion flow must clearly indicate the effect on the Wiki page.
+* If a task has an associated Document page, the deletion flow must clearly indicate the effect on the Document page.
 
 ### Validation
 * Title must not be empty.
@@ -75,7 +75,7 @@ Users can create, edit, and delete tasks within a project.
 
 ### Output
 * Created and updated tasks are reflected in all task views.
-* Deleted tasks are no longer available through task views or Wiki task references.
+* Deleted tasks are no longer available through task views or Document task references.
 
 ## ◆ F-03 Task Dependency Management
 ### Overview
@@ -84,7 +84,7 @@ Users can define parent-child relationships between tasks.
 ### Behavior
 * Each task can have at most one parent issue.
 * The supported hierarchy depth is parent, child, and grandchild.
-* A task with child issues displays child issue information in the related project and Wiki contexts.
+* A task with child issues displays child issue information in the related project and Document contexts.
 * A parent issue displays a progress gauge when it has child issues.
 
 ### Validation
@@ -94,7 +94,7 @@ Users can define parent-child relationships between tasks.
 * Parent issue candidates must belong to the same project.
 
 ### Output
-* Parent-child relationships are reflected in task lists, Wiki page hierarchy, Sidebar 2, and progress display.
+* Parent-child relationships are reflected in task lists, Document page hierarchy, Sidebar 2, and progress display.
 
 ## ◆ F-04 Bucket Management
 ### Overview
@@ -155,29 +155,29 @@ Users can export project information in CSV format.
 * A CSV file is generated for the selected project.
 * The file is encoded in `UTF-8`.
 
-## ◆ F-07 Wiki Page Creation and Document Editing
+## ◆ F-07 Document Page Creation and Document Editing
 ### Overview
-Users can create and edit Wiki pages linked to tasks.
+Users can create and edit Document pages linked to tasks.
 
 ### Behavior
-* A Wiki page is created by selecting a corresponding task from “Add Page”.
-* Each task can have at most one Wiki page.
-* Wiki pages are created and edited in Markdown format.
+* A Document page is created by selecting a corresponding task from “Add Page”.
+* Each task can have at most one Document page.
+* Document pages are created and edited in Markdown format.
 * Pages are managed in a directory-like structure such as `root/main_task/sub_task/sub_sub_task`.
-* Moving or changing task hierarchy should update the displayed Wiki page hierarchy.
+* Moving or changing task hierarchy should update the displayed Document page hierarchy.
 
 ### Validation
-* A Wiki page cannot be created without selecting a task.
-* A second Wiki page cannot be created for a task that already has one.
+* A Document page cannot be created without selecting a task.
+* A second Document page cannot be created for a task that already has one.
 * Markdown content is saved as text encoded in `UTF-8`.
 
 ### Output
-* A Wiki page linked to the selected task is created.
-* The page appears in Sidebar 2 and Wiki search results.
+* A Document page linked to the selected task is created.
+* The page appears in Sidebar 2 and Document search results.
 
-## ◆ F-08 Wiki Display and Preview
+## ◆ F-08 Document Display and Preview
 ### Overview
-Users can view Wiki pages as editable text and as rendered Markdown.
+Users can view Document pages as editable text and as rendered Markdown.
 
 ### Behavior
 * Users can switch between text editor view and Markdown preview view.
@@ -189,46 +189,46 @@ Users can view Wiki pages as editable text and as rendered Markdown.
 * Task operations performed from the child task list are synchronized with project management screens.
 
 ### Validation
-* Invalid `mermaid` syntax should not break the entire Wiki page display.
+* Invalid `mermaid` syntax should not break the entire Document page display.
 * If the linked task is deleted or unavailable, the page must show a clear missing-task state.
 
 ### Output
-* Users can review task context, documentation, and child task status from a single Wiki page.
+* Users can review task context, documentation, and child task status from a single Document page.
 
-## ◆ F-09 Wiki Search
+## ◆ F-09 Document Search
 ### Overview
-Users can search Wiki pages and text within Wiki content.
+Users can search Document pages and text within Document content.
 
 ### Behavior
-* Search targets page titles, associated task titles, and Wiki body text.
+* Search targets page titles, associated task titles, and Document body text.
 * Search results should identify the matching page and enough context for users to choose the correct result.
-* Selecting a search result opens the corresponding Wiki page.
+* Selecting a search result opens the corresponding Document page.
 
 ### Validation
 * Empty search input should not execute a broad expensive search.
 * Search is scoped to the selected project unless a global search mode is added later.
 
 ### Output
-* Matching Wiki pages are displayed as search results.
+* Matching Document pages are displayed as search results.
 
 ## ◆ F-10 Basic Screen Elements
 ### Overview
-The application provides two sidebars for project and Wiki navigation.
+The application provides two sidebars for project and Document navigation.
 
 ### Sidebar 1
 * Displayed on the left side of the screen.
 * Displays the project list.
-* Displays the Wiki list, where workplace means project list.
+* Displays the Document list, where workplace means project list.
 * Selecting a project changes the active workspace.
 
 ### Sidebar 2
-* Displayed to the right of Sidebar 1 only when a Wiki is open.
+* Displayed to the right of Sidebar 1 only when a Document is open.
 * Displays all pages within the currently selected project.
 * Displays pages in the hierarchy `main_task/sub_task/sub_sub_task`.
-* Selecting a page opens the corresponding Wiki page.
+* Selecting a page opens the corresponding Document page.
 
 ### Output
-* Users can navigate projects and Wiki pages without losing the current task context.
+* Users can navigate projects and Document pages without losing the current task context.
 
 # ■ Acceptance Criteria Summary
 * A user can create a project and see it in Sidebar 1.
@@ -237,7 +237,7 @@ The application provides two sidebars for project and Wiki navigation.
 * A user cannot create circular dependencies.
 * A user can manage buckets, milestones, categories, and tags per project.
 * A user can export selected project data as a `UTF-8` CSV file.
-* A user can create one Wiki page per task and edit it in Markdown.
+* A user can create one Document page per task and edit it in Markdown.
 * A user can preview Markdown and `mermaid` code blocks.
-* A user can search Wiki pages and open a selected result.
-* Sidebar navigation reflects project and Wiki hierarchy.
+* A user can search Document pages and open a selected result.
+* Sidebar navigation reflects project and Document hierarchy.

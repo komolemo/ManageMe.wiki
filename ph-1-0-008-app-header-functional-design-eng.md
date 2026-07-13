@@ -5,7 +5,7 @@ ph-1-0-008-app-header-functional-design-eng
 # ■ Overview
 This document defines the functional design of the common application header implemented in `src/components/layout/AppHeader.tsx`.
 
-The header is displayed at the top of the application and provides access to the application name, Wiki/task search entry point, unread notifications, and settings navigation.
+The header is displayed at the top of the application and provides access to the application name, Document/task search entry point, unread notifications, and settings navigation.
 
 # ■ Purpose
 The purpose of the header is to keep common navigation and utility actions available from every major screen without interrupting the current page content.

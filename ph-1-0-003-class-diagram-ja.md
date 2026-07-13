@@ -4,7 +4,7 @@ ph-0-1-001-class-diagram-ja
 ManageMe の主要ドメインモデルを Mermaid のクラス図で表現する。
 
 # ■ 目的
-実装前に、プロジェクト、タスク、Wiki ページ、タスク属性、リファレンス、CSV 出力の関係と責務を整理する。
+実装前に、プロジェクト、タスク、Document ページ、タスク属性、リファレンス、CSV 出力の関係と責務を整理する。
 
 ```mermaid
 classDiagram
@@ -14,7 +14,7 @@ classDiagram
         +string color
         +string icon
         +createTask()
-        +createWikiPage(task)
+        +createDocumentPage(task)
         +exportCsv()
     }
 
@@ -31,7 +31,7 @@ classDiagram
         +calculateProgress()
     }
 
-    class WikiPage {
+    class DocumentPage {
         +string id
         +string title
         +string path
@@ -78,7 +78,7 @@ classDiagram
         +generate(project)
     }
 
-    class WikiSearchService {
+    class DocumentSearchService {
         +search(project, query)
         +openResult(result)
     }
@@ -107,7 +107,7 @@ classDiagram
     }
 
     Project "1" *-- "0..*" Task : owns
-    Project "1" *-- "0..*" WikiPage : owns
+    Project "1" *-- "0..*" DocumentPage : owns
     Project "1" *-- "0..*" Bucket : defines
     Project "1" *-- "0..*" Milestone : defines
     Project "1" *-- "0..*" Category : defines
@@ -121,19 +121,19 @@ classDiagram
     Task "0..1" --> Category : classified_as
     Task "0..*" --> "0..*" Tag : tagged_with
     Task "0..*" --> "0..*" Reference : references
-    Task "1" --> "1" WikiPage : documented_by
+    Task "1" --> "1" DocumentPage : documented_by
     Task --> TaskStatus
     Task --> Priority
 
-    WikiSearchService ..> Project : searches
-    WikiSearchService ..> WikiPage : returns
+    DocumentSearchService ..> Project : searches
+    DocumentSearchService ..> DocumentPage : returns
     TaskViewService ..> Project : reads
     TaskViewService ..> Task : updates
 ```
 
 # ■ 補足
-* `Project` は、タスク、Wiki ページ、属性、リファレンス、CSV 出力のワークスペースとして扱う。
-* `Task` と `WikiPage` は 1 対 1 の関係とする。
+* `Project` は、タスク、Document ページ、属性、リファレンス、CSV 出力のワークスペースとして扱う。
+* `Task` と `DocumentPage` は 1 対 1 の関係とする。
 * `Task` の親子関係は親、子、孫まで対応し、循環参照は禁止する。
 * `Tag` と `Reference` は、1 つのタスクに複数紐づけられる。
-* `WikiSearchService` と `TaskViewService` は、永続化エンティティではなくアプリケーションサービスとして扱う。
+* `DocumentSearchService` と `TaskViewService` は、永続化エンティティではなくアプリケーションサービスとして扱う。

@@ -2,11 +2,11 @@ Requirements Specification
 
 # ■ Overview of Functional Requirements
 * This desktop application treats an individual’s overall work as a project and enables centralized management of daily tasks and related information.
-* Tasks within a project are linked one-to-one with corresponding Wiki pages.
+* Tasks within a project are linked one-to-one with corresponding Document pages.
 * The task management screen supports both Kanban and grid views.
 * Project information can be exported in CSV format.
-* Wikis can be created and edited in Markdown format
-* Users can search for pages and text within the Wiki
+* Documents can be created and edited in Markdown format
+* Users can search for pages and text within the Document
 
 # ■ Detailed Requirements
 ## ◆ Project Management
@@ -36,7 +36,7 @@ Requirements Specification
 10. Milestones
 11. Categories
 12. Tags (multiple selections allowed)
-13. Wiki Pages
+13. Document Pages
 14. References (multiple selections allowed)
 
 ### 3. Task Dependencies
@@ -68,13 +68,13 @@ Requirements Specification
 ### 6. CSV Export
 * You can export project information in CSV format using the Export button
 
-## ◆ Wiki
+## ◆ Document
 ### 1. Creating Pages
-* You can create a Wiki page by selecting the corresponding task from “Add Page”
+* You can create a Document page by selecting the corresponding task from “Add Page”
 * Pages are managed using a directory structure such as `root/main_task/sub_task/sub_sub_task`
 
 ### 2. Creating Documents
-* Wiki pages can be created and edited in Markdown format
+* Document pages can be created and edited in Markdown format
 
 ### 3. Display
 * You can switch between the text editor view and the Markdown preview view
@@ -92,10 +92,10 @@ Requirements Specification
 ### 1. Sidebar 1
 * Displayed on the left side of the screen
 * Displays the project list
-* Displays the wiki list (Workplace = Project List)
+* Displays the document list (Workplace = Project List)
 
 ### 2. Sidebar 2
-* Displayed to the right of Sidebar 1 only when a Wiki is open
+* Displayed to the right of Sidebar 1 only when a Document is open
 * Displays all pages within the currently selected project
 * Displays in a hierarchical structure: `main_task/sub_task/sub_sub_task`
 

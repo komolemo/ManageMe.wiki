@@ -3,10 +3,10 @@ ph-1-0-002-er-diagram-eng
 # ■ Overview
 This document defines the initial logical E-R diagram for ManageMe using Mermaid.
 
-The model is based on the current English functional requirements and describes the data relationships between projects, tasks, Wiki pages, task attributes, references, and CSV export history.
+The model is based on the current English functional requirements and describes the data relationships between projects, tasks, Document pages, task attributes, references, and CSV export history.
 
 # ■ Purpose
-The purpose of this document is to clarify the persistence model before implementation and reduce ambiguity when designing tables, stores, repositories, and synchronization behavior between task screens and Wiki pages.
+The purpose of this document is to clarify the persistence model before implementation and reduce ambiguity when designing tables, stores, repositories, and synchronization behavior between task screens and Document pages.
 
 ```mermaid
 erDiagram
@@ -36,7 +36,7 @@ erDiagram
         datetime updated_at
     }
 
-    WIKI_PAGE {
+    DOCUMENT_PAGE {
         string id PK
         string project_id FK
         string task_id FK
@@ -110,7 +110,7 @@ erDiagram
     }
 
     PROJECT ||--o{ TASK : owns
-    PROJECT ||--o{ WIKI_PAGE : owns
+    PROJECT ||--o{ DOCUMENT_PAGE : owns
     PROJECT ||--o{ BUCKET : defines
     PROJECT ||--o{ MILESTONE : defines
     PROJECT ||--o{ CATEGORY : defines
@@ -118,7 +118,7 @@ erDiagram
     PROJECT ||--o{ REFERENCE : defines
     PROJECT ||--o{ CSV_EXPORT : creates
 
-    TASK ||--o| WIKI_PAGE : has
+    TASK ||--o| DOCUMENT_PAGE : has
     TASK o|--o{ TASK : parent_child
     BUCKET ||--o{ TASK : groups
     MILESTONE ||--o{ TASK : targets
@@ -132,10 +132,10 @@ erDiagram
 ```
 
 # ■ Notes
-* `PROJECT` is the root workspace for tasks, Wiki pages, task attributes, references, and CSV export history.
+* `PROJECT` is the root workspace for tasks, Document pages, task attributes, references, and CSV export history.
 * `TASK` belongs to exactly one `PROJECT`.
 * `TASK.parent_task_id` represents the parent-child issue relationship. Application validation must prevent circular references and hierarchies deeper than grandchild level.
-* `TASK` and `WIKI_PAGE` have a one-to-one relationship. A Wiki page cannot be created without a corresponding task.
+* `TASK` and `DOCUMENT_PAGE` have a one-to-one relationship. A Document page cannot be created without a corresponding task.
 * `BUCKET`, `MILESTONE`, `CATEGORY`, `TAG`, and `REFERENCE` are scoped to a project.
 * `TASK_TAG` and `TASK_REFERENCE` represent many-to-many relationships.
 * `CSV_EXPORT` records export history. The exported file contents are generated from project and task data.

@@ -36,7 +36,7 @@ All documents are encoded in `UTF-8`
 `ph-x-x-${issuenumber}-${filename}`
 ## ◆ Pattern
 * Create two versions: Japanese and English (ja/eng)
-* Store under `./wiki`
+* Store under `./document`
     * Include the development phase `ph-x-x` in `_Sidebar.md`
     * For English documents, group them under `Eng`
     ```md
@@ -47,7 +47,7 @@ All documents are encoded in `UTF-8`
 * Include the filename at the top of the file
 
 # ■ Reference Rules
-* For the current development status, refer to the English documentation in `./wiki` (files ending in `...-eng.md`)
+* For the current development status, refer to the English documentation in `./document` (files ending in `...-eng.md`)
 
 # ■ Workflow Rules
 1. Create a branch

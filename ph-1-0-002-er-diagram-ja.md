@@ -3,10 +3,10 @@ ph-1-0-002-er-diagram-ja
 # ■ 概要
 ManageMe の初期論理 E-R 図を Mermaid で定義する。
 
-現在の英語版機能要件をもとに、プロジェクト、タスク、Wiki ページ、タスク属性、リファレンス、CSV 出力履歴のデータ関係を整理する。
+現在の英語版機能要件をもとに、プロジェクト、タスク、Document ページ、タスク属性、リファレンス、CSV 出力履歴のデータ関係を整理する。
 
 # ■ 目的
-実装前に永続化モデルを明確にし、テーブル、ストア、リポジトリ、タスク画面と Wiki ページ間の同期処理を設計する際の認識齟齬を減らす。
+実装前に永続化モデルを明確にし、テーブル、ストア、リポジトリ、タスク画面と Document ページ間の同期処理を設計する際の認識齟齬を減らす。
 
 ```mermaid
 erDiagram
@@ -36,7 +36,7 @@ erDiagram
         datetime updated_at
     }
 
-    WIKI_PAGE {
+    DOCUMENT_PAGE {
         string id PK
         string project_id FK
         string task_id FK
@@ -110,7 +110,7 @@ erDiagram
     }
 
     PROJECT ||--o{ TASK : owns
-    PROJECT ||--o{ WIKI_PAGE : owns
+    PROJECT ||--o{ DOCUMENT_PAGE : owns
     PROJECT ||--o{ BUCKET : defines
     PROJECT ||--o{ MILESTONE : defines
     PROJECT ||--o{ CATEGORY : defines
@@ -118,7 +118,7 @@ erDiagram
     PROJECT ||--o{ REFERENCE : defines
     PROJECT ||--o{ CSV_EXPORT : creates
 
-    TASK ||--o| WIKI_PAGE : has
+    TASK ||--o| DOCUMENT_PAGE : has
     TASK o|--o{ TASK : parent_child
     BUCKET ||--o{ TASK : groups
     MILESTONE ||--o{ TASK : targets
@@ -132,10 +132,10 @@ erDiagram
 ```
 
 # ■ 補足
-* `PROJECT` は、タスク、Wiki ページ、タスク属性、リファレンス、CSV 出力履歴のルートワークスペースとして扱う。
+* `PROJECT` は、タスク、Document ページ、タスク属性、リファレンス、CSV 出力履歴のルートワークスペースとして扱う。
 * `TASK` は必ず 1 つの `PROJECT` に所属する。
 * `TASK.parent_task_id` は親子課題の関係を表す。循環参照と孫より深い階層はアプリケーション側の検証で禁止する。
-* `TASK` と `WIKI_PAGE` は 1 対 1 の関係とする。Wiki ページは対応するタスクなしでは作成できない。
+* `TASK` と `DOCUMENT_PAGE` は 1 対 1 の関係とする。Document ページは対応するタスクなしでは作成できない。
 * `BUCKET`、`MILESTONE`、`CATEGORY`、`TAG`、`REFERENCE` はプロジェクト単位で管理する。
 * `TASK_TAG` と `TASK_REFERENCE` は多対多関係を表す中間エンティティとする。
 * `CSV_EXPORT` は出力履歴を記録する。出力ファイルの内容はプロジェクトとタスクのデータから生成する。

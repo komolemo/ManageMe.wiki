@@ -214,16 +214,16 @@ erDiagram
 ## Notes
 
 - `PROJECTS` is deprecated. Project identity and project-only columns now live in `WORKPLACE`.
-- `WIKI` is deprecated. Wiki pages are `DOCUMENTS` rows with `document_type = 'wiki'`.
+- `DOCUMENT` is deprecated. Document pages are `DOCUMENTS` rows with `document_type = 'document'`.
 - Tasks are also documents. Shared fields live in `DOCUMENTS`, and task-specific fields live in `TASKS`.
 - `TASKS.task_id` remains the primary key. `TASKS.document_id` is a unique foreign key to `DOCUMENTS`.
-- `DOCUMENT_TAG_BIND` replaces `TASK_TAG_BIND` and `WIKI_TAG_BIND`.
-- `DOCUMENT_RELATIVE_BIND` replaces `TASK_RELATIVE_BIND` and `WIKI_RELATIVE_BIND`.
+- `DOCUMENT_TAG_BIND` replaces `TASK_TAG_BIND` and `DOCUMENT_TAG_BIND`.
+- `DOCUMENT_RELATIVE_BIND` replaces `TASK_RELATIVE_BIND` and `DOCUMENT_RELATIVE_BIND`.
 - `DICTIONARY_WORDS` stores distinctive nouns extracted from documents.
 - `DOCUMENT_DICTIONARY_WORD_BIND` links documents to dictionary words without embedding generated links into document Markdown.
 - `LOG_SEARCH_WORD` stores submitted search terms.
-- `LOG_SEARCH_DOCUMENT` replaces `LOG_SEARCH_TASK` and `LOG_SEARCH_WIKI`.
-- `DOCUMENT_COMPONENT_BIND` replaces `WIKI_COMPONENT_BIND`.
+- `LOG_SEARCH_DOCUMENT` replaces `LOG_SEARCH_TASK` and `LOG_SEARCH_DOCUMENT`.
+- `DOCUMENT_COMPONENT_BIND` replaces `DOCUMENT_COMPONENT_BIND`.
 
 ## Simplified E-R Diagram
 

@@ -1,1 +1,1 @@
-Welcome to the ManageMe wiki!
+Welcome to the ManageMe document!

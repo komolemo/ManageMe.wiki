@@ -214,13 +214,13 @@ erDiagram
 ## 補足
 
 - `PROJECTS` は廃止予定です。Project の識別情報と Project にしかなかった列は `WORKPLACE` に統合しました。
-- `WIKI` は廃止予定です。Wiki ページは `document_type = 'wiki'` の `DOCUMENTS` レコードとして扱います。
+- `DOCUMENT` は廃止予定です。Document ページは `document_type = 'document'` の `DOCUMENTS` レコードとして扱います。
 - Task も Document として扱います。タイトルや本文などの共通項目は `DOCUMENTS`、Task 固有項目は `TASKS` に保持します。
 - `TASKS.task_id` は引き続き主キーです。`TASKS.document_id` は `DOCUMENTS` への一意な外部キーです。
-- `DOCUMENT_TAG_BIND` は `TASK_TAG_BIND` と `WIKI_TAG_BIND` を置き換えます。
-- `DOCUMENT_RELATIVE_BIND` は `TASK_RELATIVE_BIND` と `WIKI_RELATIVE_BIND` を置き換えます。
-- `LOG_SEARCH_DOCUMENT` は `LOG_SEARCH_TASK` と `LOG_SEARCH_WIKI` を置き換えます。
-- `DOCUMENT_COMPONENT_BIND` は `WIKI_COMPONENT_BIND` を置き換えます。
+- `DOCUMENT_TAG_BIND` は `TASK_TAG_BIND` と `DOCUMENT_TAG_BIND` を置き換えます。
+- `DOCUMENT_RELATIVE_BIND` は `TASK_RELATIVE_BIND` と `DOCUMENT_RELATIVE_BIND` を置き換えます。
+- `LOG_SEARCH_DOCUMENT` は `LOG_SEARCH_TASK` と `LOG_SEARCH_DOCUMENT` を置き換えます。
+- `DOCUMENT_COMPONENT_BIND` は `DOCUMENT_COMPONENT_BIND` を置き換えます。
 
 ## 簡易 E-R 図
 
