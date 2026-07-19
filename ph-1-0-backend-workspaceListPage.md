@@ -7,6 +7,7 @@ This document describes the frontend and backend logic used by the Project and L
 - `src/pages/WorkspaceListPage/ProjectListPage.tsx`
 - `src/pages/WorkspaceListPage/LibraryListPage.tsx`
 - `src/pages/WorkspaceListPage/workspaceList.tsx`
+- `src/pages/TopPage.tsx`
 
 It also covers the supporting Zustand store, Tauri API adapter, Rust commands, and SQLite `WORKSPACE` table.
 
@@ -24,15 +25,29 @@ The Workspace list feature provides a common implementation for:
 
 Project and Library records are stored in the same `WORKSPACE` table and distinguished by `workspace_type`.
 
+## Changes in the latest commit
+
+Commit `312ce58` introduced the shared Workspace list view on the Top page.
+
+The main changes are:
+
+- the former Top-page `workspaces` tab was split into `project` and `library`;
+- the Top page now has three tabs: `project`, `library`, and `recent`;
+- the initial Top-page tab changed from `workspaces` to `project`;
+- the hard-coded Workspace sample array and local `WorkspaceItem` component were removed;
+- `WorkspaceListView` was extracted from `workspaceList.tsx`;
+- Project and Library tabs now retrieve records through the existing Zustand, Tauri, Rust, and SQLite flow;
+- the Top page uses `WorkspaceListView` and therefore does not display Create New, Sort, or the creation dialog;
+- the full `WorkspaceList` component continues to provide Create New and Sort on the dedicated Project and Library list pages; and
+- English and Japanese labels for the new Project and Library tabs were added.
+
 ## Architecture
 
 ```text
-ProjectListPage / LibraryListPage
-                |
-                v
-          WorkspaceList
-                |
-                v
+ProjectListPage / LibraryListPage --> WorkspaceList
+TopPage                         --> WorkspaceListView
+                                      |
+                                      v
        useWorkspaceStore (Zustand)
                 |
                 v
@@ -54,7 +69,9 @@ ProjectListPage / LibraryListPage
 |---|---|---|
 | Page configuration | `ProjectListPage.tsx` | Configures the shared list for Project workspaces |
 | Page configuration | `LibraryListPage.tsx` | Configures the shared list for Library workspaces |
-| Shared UI logic | `workspaceList.tsx` | Handles list rendering, dialogs, sorting, and user actions |
+| Top-page tabs | `TopPage.tsx` | Displays list-only Project and Library tabs plus the Recent tab |
+| List-only UI | `WorkspaceListView` in `workspaceList.tsx` | Loads and renders Workspace items without Create New or Sort controls |
+| Full list page | `WorkspaceList` in `workspaceList.tsx` | Adds Create New, Sort, and the creation dialog around `WorkspaceListView` |
 | Shared state | `workspaceStore.ts` | Stores Workspace records and coordinates asynchronous mutations |
 | Tauri adapter | `workspaceApi.ts` | Maps TypeScript methods to Tauri command names and arguments |
 | Backend logic | `src-tauri/src/workspace.rs` | Validates input and performs SQLite operations |
@@ -131,7 +148,7 @@ TypeScript uses camel-case property names. Rust structures use snake-case fields
 
 ## List loading
 
-When `WorkspaceList` mounts, it calls:
+When `WorkspaceListView` mounts, it calls:
 
 ```text
 loadWorkspaces(workspaceType)
@@ -158,6 +175,8 @@ Both backend queries exclude rows where `deleted_at` is not `NULL`.
 - When records exist and the store has an error, the error is displayed.
 
 ## Create operation
+
+Creation is available through the full `WorkspaceList` component. It is not available in the Top-page `WorkspaceListView`.
 
 The Create New button opens a dialog containing a name input.
 
@@ -289,6 +308,8 @@ Hard deletion and restoration are not currently implemented.
 
 Sorting is performed entirely in the frontend and does not issue database queries.
 
+Sort controls are owned by the full `WorkspaceList` component. `WorkspaceListView`, including its use on the Top page, displays the supplied or backend-ordered list without a Sort control.
+
 Supported criteria:
 
 - name;
@@ -412,6 +433,7 @@ Schema version `8` includes Project soft deletion support.
 - Copy URL copies the current browser/WebView URL rather than a Workspace-specific URL.
 - Project selection uses a general `project` destination and does not pass the selected Workspace ID.
 - Library selection uses the Workspace name rather than its ID.
+- The Top page reuses the same mutable item cards, so rename, duplicate, favorite, URL-copy, and Project soft-delete actions remain available even though Create New and Sort are hidden.
 
 ## Acceptance criteria
 

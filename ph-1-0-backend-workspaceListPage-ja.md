@@ -7,6 +7,7 @@
 - `src/pages/WorkspaceListPage/ProjectListPage.tsx`
 - `src/pages/WorkspaceListPage/LibraryListPage.tsx`
 - `src/pages/WorkspaceListPage/workspaceList.tsx`
+- `src/pages/TopPage.tsx`
 
 あわせて、Zustand Store、Tauri APIアダプター、Rustコマンド、SQLiteの`WORKSPACE`テーブルについても記載する。
 
@@ -24,15 +25,29 @@ Workspace一覧機能は、ProjectとLibraryに対して以下の共通機能を
 
 ProjectとLibraryは同じ`WORKSPACE`テーブルに保存し、`workspace_type`によって区別する。
 
+## 最新コミットでの変更
+
+コミット`312ce58`では、Topページへ共通Workspace一覧ビューを導入した。
+
+主な変更は以下のとおり。
+
+- Topページの旧`workspaces`タブを`project`と`library`へ分割した。
+- Topページを`project`、`library`、`recent`の3タブ構成へ変更した。
+- Topページの初期タブを`workspaces`から`project`へ変更した。
+- 固定Workspaceサンプル配列とTopページ固有の`WorkspaceItem`を削除した。
+- `workspaceList.tsx`から`WorkspaceListView`を分離した。
+- Project／Libraryタブは既存のZustand、Tauri、Rust、SQLite経路からレコードを取得する。
+- Topページは`WorkspaceListView`を使用するため、Create New、Sort、作成ダイアログを表示しない。
+- 専用のProject／Library一覧ページでは、従来どおり完全版`WorkspaceList`がCreate NewとSortを提供する。
+- Project／Libraryタブ用の英語・日本語ラベルを追加した。
+
 ## アーキテクチャ
 
 ```text
-ProjectListPage / LibraryListPage
-                |
-                v
-          WorkspaceList
-                |
-                v
+ProjectListPage / LibraryListPage --> WorkspaceList
+TopPage                         --> WorkspaceListView
+                                      |
+                                      v
        useWorkspaceStore（Zustand）
                 |
                 v
@@ -54,7 +69,9 @@ ProjectListPage / LibraryListPage
 |---|---|---|
 | ページ設定 | `ProjectListPage.tsx` | 共通一覧をProject用に設定する |
 | ページ設定 | `LibraryListPage.tsx` | 共通一覧をLibrary用に設定する |
-| 共通UIロジック | `workspaceList.tsx` | 一覧描画、ダイアログ、並び替え、ユーザー操作を処理する |
+| Topページタブ | `TopPage.tsx` | 一覧専用のProject／LibraryタブとRecentタブを表示する |
+| 一覧専用UI | `workspaceList.tsx`の`WorkspaceListView` | Create New／SortなしでWorkspaceを取得・表示する |
+| 完全版一覧ページ | `workspaceList.tsx`の`WorkspaceList` | `WorkspaceListView`へCreate New、Sort、作成ダイアログを追加する |
 | 共有状態 | `workspaceStore.ts` | Workspaceデータを保持し、非同期処理を調整する |
 | Tauriアダプター | `workspaceApi.ts` | TypeScriptメソッドをTauriコマンドと引数へ対応付ける |
 | バックエンド | `src-tauri/src/workspace.rs` | 入力検証とSQLite操作を行う |
@@ -131,7 +148,7 @@ TypeScriptではcamelCase、Rustではsnake_caseのプロパティ名を使用�
 
 ## 一覧取得
 
-`WorkspaceList`のマウント時に以下を呼び出す。
+`WorkspaceListView`のマウント時に以下を呼び出す。
 
 ```text
 loadWorkspaces(workspaceType)
@@ -158,6 +175,8 @@ APIは、二値の`workspaceType`を指定して`list_workspaces`を呼び出す
 - レコードが存在し、Storeにエラーがある場合はエラー内容を表示する。
 
 ## 新規作成
+
+作成機能は完全版`WorkspaceList`で提供する。Topページの`WorkspaceListView`では利用できない。
 
 Create Newボタンを押すと、名前入力用ダイアログを開く。
 
@@ -289,6 +308,8 @@ WHERE workspace_id = ?
 
 並び替えはフロントエンド内で完結し、データベースへの問い合わせは行わない。
 
+Sort操作は完全版`WorkspaceList`が管理する。Topページを含む`WorkspaceListView`はSort操作を表示せず、渡された順序またはバックエンドの取得順で表示する。
+
 対応する並び替え条件は以下のとおり。
 
 - 名前
@@ -414,6 +435,7 @@ Rustバックエンドは起動時に現在のスキーマを適用する前に�
 - URLコピーはWorkspace固有URLではなく、現在のブラウザまたはWebViewのURLをコピーする。
 - Project選択時は共通の`project`へ遷移し、選択したWorkspace IDを渡していない。
 - Library選択時はIDではなくWorkspace名を使用する。
+- Topページでも同じ変更可能な項目カードを再利用するため、Create NewとSortは非表示だが、名前変更、複製、お気に入り、URLコピー、Project論理削除は利用できる。
 
 ## 受け入れ条件
 
