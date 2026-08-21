@@ -1,6 +1,6 @@
 ## English
 | Tool Name | 1. Depth of Task Management | 2. Support for Unorganized Notes | 3. Strength of Content Search | 4. Optimization for Personal Use | 5. Database-Based | 6. AI Integration Platform |
-|---------|--------------------- -|-------------------|--------------------|--------------------|---------|----------------|
+|---------|----------------------|-------------------|--------------------|--------------------|---------|----------------|
 | **ManageMe** | Medium (Designed for individuals; grid/board layout; detailed modals) | **High (Free-form Markdown; supports task insertion)** | **High (High-speed database-style search)** | **High (Optimized for personal work logs)** | **Database-style** | **High (Markdown + easy to structure)** |
 | Google Workspace | Low to Medium (Google Tasks is lightweight) | Low (Unorganized notes are hard to manage) | Low (Drive has weak content search) | Medium (Widely used for personal purposes, but not well optimized) | Non-DB | Low (Docs is unstructured) |
 | Microsoft 365 | Medium to High (Planner/To Do) | Low (Unorganized notes rely on OneNote) | Medium (Search is possible but slow) | Medium (Features for personal use are available) | Non-DB | Medium (Structuring is possible but complex) |
