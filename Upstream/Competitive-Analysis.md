@@ -9,6 +9,7 @@
 | DocuWare | Medium (focused on approval tasks) | Low (does not handle unstructured notes) | Medium (strong document search) | Low (not intended for individual use) | Non-DB | Medium (strong workflow structuring) |
 | SmartDB | Medium (workflow tasks) | Low (does not handle unstructured notes) | Medium (content search is possible) | Low (not intended for individual use) | Non-DB | Medium (strong business process structuring) |
 
+The relationship between this tool and existing document management and task management tools within the team is not that of **substitutes**, but rather that of **complements**.
 
 ## 日本語
 | ツール名 | 1. タスク管理の深さ | 2. 未整理メモ対応 | 3. 内容検索の強さ | 4. 個人向け最適化 | 5. DB型 | 6. AI活用基盤 |
@@ -20,3 +21,5 @@
 | Confluence + Jira | **高（プロジェクト管理レベル）** | 低（未整理メモは扱いにくい） | 中（内容検索は可能） | 低（チーム向け特化） | 非DB | 中（構造化は可能だが重い） |
 | DocuWare | 中（承認タスク中心） | 低（未整理メモは対象外） | 中（文書検索は強い） | 低（個人向けではない） | 非DB | 中（ワークフロー構造化は強い） |
 | SmartDB | 中（ワークフロータスク） | 低（未整理メモは対象外） | 中（内容検索は可能） | 低（個人向けではない） | 非DB | 中（業務プロセス構造化は強い） |
+
+既存のチームでのドキュメント管理・タスク管理ツールとの関係性は、**代替財**ではなく、**補完財**
