@@ -1,4 +1,7 @@
 * [[Home]]
+    * [[Rules]]
+        * [[Coding-Rule]]
+        * [[Coding-Rule-eng]]
     * [[Upstream]]
         * [[Concept]]
             * [[Search]]
